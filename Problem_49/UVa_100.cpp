@@ -1,27 +1,41 @@
-#include<stdio.h>
-int main(){
-    int i,j;
-    while(scanf("%d %d",&i,&j)!=EOF){
-        int k=0;
-        printf("%d %d",i,j);
-        int a,b;
-        if(i>j){
-            a=i;
-            b=j;
+#include <stdio.h>
+
+int main(void) {
+    int i, j;
+
+    while (scanf("%d %d", &i, &j) == 2) {
+        int start, end;
+        int max = 0;
+        int k;
+
+        if (i <= j) {
+            start = i;
+            end = j;
+        } else {
+            start = j;
+            end = i;
         }
-        else{
-            a=j;
-            b=i;
-        }
-        while(a!=1 && a>=b){
-            if(a%2==1){
-                a=3*a+1;
+
+        for (k = start; k <= end; k++) {
+            int n = k;
+            int length = 1;
+
+            while (n != 1) {
+                if (n % 2 == 0) {
+                    n = n / 2;
+                } else {
+                    n = 3 * n + 1;
+                }
+                length++;
             }
-            else{
-                a=a/2;
+
+            if (length > max) {
+                max = length;
             }
-            k=k+1;
         }
-        printf("%d",k);
+
+        printf("%d %d %d\n", i, j, max);
     }
+
+    return 0;
 }
